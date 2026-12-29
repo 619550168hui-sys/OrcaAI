@@ -1,0 +1,36 @@
+{
+  "feature_name": "在这里填功能名称，会作为输出Excel的文件名",
+  "version": "V1.0",
+  "modify_reason": "首次设计",
+  "id_mappings": [
+    {"field": "示例：reward_id", "desc": "奖励ID", "mapping_note": "关联奖励配置表，输出奖励中文名称"}
+  ],
+  "tracking_events": [
+    {
+      "event_name": "evt_模块_动作",
+      "event_cn": "事件中文名，一句话说明触发时机",
+      "report_end": "后端",
+      "fields": [
+        {"field": "role_id", "type": "string", "desc": "角色ID", "example": "12444206_80047", "collector": "后端"},
+        {"field": "gsrv_id", "type": "string", "desc": "当前服ID", "example": "80047", "collector": "后端"},
+        {"field": "示例字段名", "type": "int", "desc": "一句话说明", "example": "示例值", "collector": "后端"}
+      ]
+    }
+  ],
+  "dashboards": [
+    {
+      "dashboard_name": "看板名称",
+      "filters": ["日期范围", "服务器", "渠道"],
+      "columns": [
+        {"header": "维度列（如类型/名称）", "example": "示例取值"},
+        {"header": "示例：人均XX次数", "formula": "该XX次数 ÷ 该XX人数（只统计...范围的人）"},
+        {"header": "示例：曝光到成功转化率", "formula": "成功去重人数 ÷ 曝光去重人数（按role_id+gsrv_id去重）", "approx": true},
+        {"header": "诊断结论/健康度标记", "formula": "按业务阈值人工设定，例如 指标<X标异常，X~Y标关注，>Y标健康"}
+      ],
+      "sub_table": {
+        "title": "可选：XX转化明细",
+        "columns": ["曝光次数", "点击次数", "CTR", "转化率"]
+      }
+    }
+  ]
+}

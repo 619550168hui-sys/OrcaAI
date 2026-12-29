@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "blocked"
+      ]
+    },
+    "answer": {
+      "type": "string"
+    },
+    "outline": {
+      "type": "object",
+      "properties": {
+        "feature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "goal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "已确认",
+                  "建议",
+                  "待确认"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "enum": [
+                    13,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "body",
+              "state",
+              "targets"
+            ]
+          }
+        },
+        "questions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "choices": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "remove": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "feature",
+        "title",
+        "goal",
+        "entry",
+        "rules",
+        "questions",
+        "choices",
+        "remove"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "answer",
+    "outline"
+  ]
+}

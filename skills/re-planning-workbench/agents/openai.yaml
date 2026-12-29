@@ -1,0 +1,4 @@
+interface:
+  display_name: "RE 系统策划工作台"
+  short_description: "按功能检索项目资料、评审需求变更、分析配置数据并组织测试验收"
+  default_prompt: "使用 $re-planning-workbench 分析当前指定功能的变更和验收范围。"

@@ -1,0 +1,9 @@
+{
+  "name": "humanizer-zh",
+  "version": "3.0.0",
+  "description": "消除文本中的AI味、机器翻译腔、互联网黑话套话与大模型八股，深度适配国内中文场景（职场公文、自媒体文章、技术博客、日常沟通）。",
+  "author": {
+    "name": "nothing0here"
+  },
+  "homepage": "https://github.com/nothing0here/humanizer-zh"
+}

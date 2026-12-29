@@ -1,0 +1,377 @@
+{
+  "label": "合成演练",
+  "requirement": "urn:sample:trial:R001",
+  "before": {
+    "feature_name": "试炼示例",
+    "version": "V1",
+    "modify_reason": "增加完成事件",
+    "id_mappings": [],
+    "tracking_events": [
+      {
+        "event_name": "evt_trial_show",
+        "event_cn": "合成试炼：evt_trial_show",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "int",
+            "desc": "本轮请求",
+            "example": "req_01"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "入口显示",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      },
+      {
+        "event_name": "evt_trial_click",
+        "event_cn": "合成试炼：evt_trial_click",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "string",
+            "desc": "本轮请求",
+            "example": "req_01"
+          },
+          {
+            "field": "legacy_tag",
+            "type": "string",
+            "desc": "旧标签",
+            "example": "a"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "玩家点击",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      },
+      {
+        "event_name": "evt_trial_cancel",
+        "event_cn": "合成试炼：evt_trial_cancel",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "string",
+            "desc": "本轮请求",
+            "example": "req_01"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "退出页面",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      },
+      {
+        "event_name": "evt_trial_old",
+        "event_cn": "合成试炼：evt_trial_show",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "string",
+            "desc": "本轮请求",
+            "example": "req_01"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "入口显示",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "dashboard_name": "试炼漏斗",
+        "filters": [
+          "日期范围",
+          "分群"
+        ],
+        "columns": [
+          {
+            "header": "完成率",
+            "formula": "同一 UTC+8 曝光日、分群与窗口内完成角色数 ÷ 曝光角色数"
+          },
+          {
+            "header": "诊断结论",
+            "formula": "低于75%时抽核流失步骤"
+          }
+        ],
+        "sub_table": {
+          "title": "请求链路",
+          "columns": [
+            "曝光人数",
+            "点击人数",
+            "完成人数"
+          ]
+        }
+      }
+    ]
+  },
+  "after": {
+    "feature_name": "试炼示例",
+    "version": "V2",
+    "modify_reason": "增加完成事件",
+    "id_mappings": [],
+    "tracking_events": [
+      {
+        "event_name": "evt_trial_show",
+        "event_cn": "合成试炼：evt_trial_show",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "string",
+            "desc": "本轮请求",
+            "example": "req_01"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "入口显示",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      },
+      {
+        "event_name": "evt_trial_click",
+        "event_cn": "合成试炼：evt_trial_click",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "string",
+            "desc": "本轮请求",
+            "example": "req_01"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "玩家点击",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      },
+      {
+        "event_name": "evt_trial_finish",
+        "event_cn": "合成试炼：evt_trial_finish",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "string",
+            "desc": "本轮请求",
+            "example": "req_01"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "结算成功",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      },
+      {
+        "event_name": "evt_trial_cancel",
+        "event_cn": "合成试炼：evt_trial_cancel",
+        "report_end": "后端",
+        "fields": [
+          {
+            "field": "role_id",
+            "type": "string",
+            "desc": "角色",
+            "example": "role_01"
+          },
+          {
+            "field": "request_id",
+            "type": "string",
+            "desc": "本轮请求",
+            "example": "req_01"
+          }
+        ],
+        "goal": "完成试炼",
+        "rule": "R001",
+        "trigger": "退出页面",
+        "metric": "逐步人数",
+        "metric_source": "事件时间、role_id、request_id",
+        "required": [
+          "role_id",
+          "request_id"
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "dashboard_name": "试炼漏斗",
+        "filters": [
+          "日期范围",
+          "分群"
+        ],
+        "columns": [
+          {
+            "header": "完成率",
+            "formula": "同一 UTC+8 曝光日、分群与窗口内完成角色数 ÷ 曝光角色数"
+          },
+          {
+            "header": "诊断结论",
+            "formula": "低于75%时抽核流失步骤"
+          }
+        ],
+        "sub_table": {
+          "title": "请求链路",
+          "columns": [
+            "曝光人数",
+            "点击人数",
+            "完成人数"
+          ]
+        }
+      }
+    ]
+  },
+  "cohort": {
+    "date": "2026-12-29",
+    "timezone": "+08:00",
+    "group": "A",
+    "hours": 1,
+    "steps": [
+      "evt_trial_show",
+      "evt_trial_click",
+      "evt_trial_finish"
+    ],
+    "targetPct": 75
+  },
+  "rows": [
+    {
+      "id": "a1",
+      "role": "a",
+      "request": "a-1",
+      "event": "evt_trial_show",
+      "ts": "2026-12-29T23:50:00+08:00",
+      "group": "A"
+    },
+    {
+      "id": "a3",
+      "role": "a",
+      "request": "a-1",
+      "event": "evt_trial_finish",
+      "ts": "2026-12-30T00:05:00+08:00",
+      "group": "A"
+    },
+    {
+      "id": "a2",
+      "role": "a",
+      "request": "a-1",
+      "event": "evt_trial_click",
+      "ts": "2026-12-29T23:55:00+08:00",
+      "group": "A"
+    },
+    {
+      "id": "b1",
+      "role": "b",
+      "request": "b-1",
+      "event": "evt_trial_show",
+      "ts": "2026-12-29T11:00:00+08:00",
+      "group": "A"
+    },
+    {
+      "id": "b2",
+      "role": "b",
+      "request": "b-1",
+      "event": "evt_trial_click",
+      "ts": "2026-12-29T11:02:00+08:00",
+      "group": "A"
+    },
+    {
+      "id": "c1",
+      "role": "c",
+      "request": "c-1",
+      "event": "evt_trial_show",
+      "ts": "2026-12-29T13:00:00+08:00",
+      "group": "A"
+    },
+    {
+      "id": "a1",
+      "role": "a",
+      "request": "a-1",
+      "event": "evt_trial_show",
+      "ts": "2026-12-29T23:50:00+08:00",
+      "group": "A"
+    },
+    {
+      "id": "缺字段"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Humanizer-ZH"
+  short_description: "消除文本中的 AI 味与大模型套话，重写为地道自然的人类中文表达。"

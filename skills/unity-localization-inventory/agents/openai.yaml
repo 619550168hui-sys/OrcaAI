@@ -1,0 +1,6 @@
+interface:
+  display_name: "Unity 功能多语言统计"
+  short_description: "按功能追踪预制体、固定语言与配置来源，生成可核查的三页签 Excel"
+  default_prompt: "使用 $unity-localization-inventory 统计指定功能或预制体的多语言，并导出 Excel。"
+policy:
+  allow_implicit_invocation: true

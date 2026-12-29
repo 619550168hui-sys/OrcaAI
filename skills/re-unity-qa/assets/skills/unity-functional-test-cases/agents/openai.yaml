@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 手游功能测试用例"
+  short_description: "分析 Unity 手游功能规则、关联预制体与协议，生成可追溯的 Excel 人工测试用例"
+  default_prompt: "请使用 $unity-functional-test-cases，根据我提供的功能名称和相关预制体分析功能规则，并生成 Excel 测试用例。"
